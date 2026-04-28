@@ -1,0 +1,36 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+  /* output   = "../src/generated/prisma" */
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Definition of our tables/models
+// USER -> MOVIE -> WATCHLIST
+model User {
+  id String @id @default(uuid())
+  name String 
+  email String @unique
+  password String
+
+  cratedAt DateTime @default(now())
+}
+
+model Movie {
+  id String @id @default(uuid())
+  title String
+  overview String?
+  releaseYear Int
+  genres String[] @default([])
+  runtime Int?
+  posterUrl String?
+  createdBy String
+  createdAt DateTime @default(now())
+}
