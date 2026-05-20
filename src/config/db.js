@@ -27,4 +27,4 @@ const disconnectDB = async () => {
    await prisma.$disconnect();
 };
 
-export { connectDB, disconnectDB, prisma };
+module.exports = { connectDB, disconnectDB, prisma } ;

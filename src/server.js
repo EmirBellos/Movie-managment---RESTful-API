@@ -5,18 +5,21 @@ const { connectDB, disconnectDB } = require("./config/db.js");
 
 // Import routes
 const movieRoutes = require("./routes/movieRoutes");
+const authRoutes = require("./routes/authRoutes.js");
 
 config();
 connectDB();
 
 const app = express();
 
-/* app.get('/hello', (req, res) =>{
-    res.json({message: 'Hello World'})
-}); */
+// Body parsing middleware
+app.use(express.json());
+app.use(express.urlencoded({ extended: true })); // this is not fully required but it is used to parse url encoded data from forms
+
 
 // API Routes
 app.use('/movies', movieRoutes);
+app.use('/auth', authRoutes);
 
 const PORT = 5001;
 app.listen(PORT, () => {
