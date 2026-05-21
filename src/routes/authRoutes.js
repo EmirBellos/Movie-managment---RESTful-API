@@ -1,10 +1,12 @@
 // Define movie routes
 const express = require("express");
-const {register} = require("../controllers/authController.js");
+const {register, login} = require("../controllers/authController.js");
 
 const router = express.Router();
 
 router.post('/register', register);// thats a register controller funtion wich have all the logic
+
+router.post('/login', login);// thats a login controller funtion wich have all the logic
 
 module.exports = router;
 // Create controllers for all our routes

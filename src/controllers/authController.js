@@ -1,5 +1,6 @@
 const { prisma} = require('../config/db.js');
 const bcrypt = require('bcryptjs');
+const { generateToken } = require('../utils/generateToken.js');
 
 const register = async (req, res) => {
     const { name, email, password } = req.body;
@@ -28,6 +29,9 @@ const register = async (req, res) => {
         },
     });
 
+    // Generate JWT token
+    const token = generateToken(user.id);
+
     res.status(201).json({
         status: "success",
         data: {
@@ -35,9 +39,48 @@ const register = async (req, res) => {
                 id: user.id,
                 name: name,
                 email: email,
-            }
+            },
+            token,
+        },
+    });
+};
+
+// For authentication and auithorization I'm gonna use JWT
+
+const login = async (req, res) => {
+    const { email, password } = req.body;
+
+    // Check if user email exists in the table
+    const user = await prisma.user.findUnique({
+        where: {
+            email: email
+        },
+    });
+
+    if (!user) {
+        return res.status(401).json({error: 'Invalid email or password'});
+    }
+
+    // Verify the password
+    const isPasswordValid = await bcrypt.compare(password, user.password);
+
+    if (!isPasswordValid) {
+        return res.status(401).json({error: 'Invalid email or password'});
+    }
+
+    // Generate JWT token
+    const token = generateToken(user.id);
+
+    res.status(201).json({
+        status: "success",
+        data: {
+            user: {
+                id: user.id,
+                email: email,
+            },
+            token,
         },
     });
 }
 
-module.exports = {register};
+module.exports = {register, login};
